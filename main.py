@@ -103,6 +103,8 @@ def encode(data):
     # multi-letter run, splicing wins by a wide margin; otherwise
     # the plain loop does. The sample only picks the encoder, never
     # the answer, so an unrepresentative sample costs speed only.
+    if len(data) < 64:
+        return encode_plain(data)
     sample = data[:8192]
     x = int.from_bytes(sample, "big")
     mask = (x ^ (x >> 8)).to_bytes(len(sample), "big").translate(MASK_TAB)
